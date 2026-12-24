@@ -1,0 +1,7 @@
+name: tagtest
+on: workflow_dispatch
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: anthony-boundary-lab/canary-action@v1
