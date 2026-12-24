@@ -1,0 +1,11 @@
+name: cache-reusable
+on: workflow_call
+jobs:
+  c:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo reusable-cache > canary.txt
+      - uses: actions/cache/save@v4.3.0
+        with:
+          path: canary.txt
+          key: reusable-cache-${{ github.run_id }}

@@ -1,0 +1,5 @@
+name: cache-caller
+on: [pull_request_target, workflow_dispatch]
+jobs:
+  call:
+    uses: ./.github/workflows/cache-reusable.yml
