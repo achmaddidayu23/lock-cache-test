@@ -1,0 +1,11 @@
+name: cachetest
+on: [pull_request_target, repository_dispatch, workflow_dispatch]
+jobs:
+  c:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo cache-canary > canary.txt
+      - uses: actions/cache/save@v4.3.0
+        with:
+          path: canary.txt
+          key: mixed-trigger-${{ github.event_name }}-${{ github.run_id }}
